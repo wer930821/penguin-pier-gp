@@ -19,6 +19,12 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Penguin Pier GP: eight penguin racers, three laps around a lantern-lit harbor
+// circuit at sunset — drift for boost, grab item boxes, and mind the soap slicks.
+const ENTRY_TITLE = 'Penguin Pier GP — Lantern Harbor Kart Racing';
+const ENTRY_FEATURES = ['8 penguin racers', '3 laps', 'drift boost', 'item boxes', 'minimap', 'podium results'];
+const entryBanner = (): string => `${ENTRY_TITLE} (${ENTRY_FEATURES.join(' · ')})`;
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -43,6 +49,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`dossier written for ${entryBanner()}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
